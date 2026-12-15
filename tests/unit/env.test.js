@@ -83,6 +83,12 @@ describe('virus scan, JazzCash and Twilio settings', () => {
     vi.stubEnv('VIRUS_SCAN', '');
     await expect(load({})).rejects.toThrow(/VIRUS_SCAN/);
     await expect(load({ VIRUS_SCAN: 'off' })).rejects.toThrow(/VIRUS_SCAN/);
+    // explicit testing-only opt-in
+    const off = await load({ VIRUS_SCAN: 'off', ALLOW_UNSCANNED_UPLOADS: 'true' });
+    expect(off.env.VIRUS_SCAN).toBe('off');
+    await expect(load({ VIRUS_SCAN: 'clamav', ALLOW_UNSCANNED_UPLOADS: 'true' })).rejects.toThrow(
+      /ALLOW_UNSCANNED_UPLOADS/,
+    );
     const { env } = await load({ VIRUS_SCAN: 'clamav' });
     expect(env.VIRUS_SCAN).toBe('clamav');
   });

@@ -52,6 +52,8 @@ async function main() {
   redis.on('error', (err) => logger.error({ err }, 'Redis error'));
   await assertRedisReachable(redis);
   logger.info('Redis connected');
+  if (env.isProd && env.VIRUS_SCAN === 'off')
+    logger.warn('UPLOADS ARE NOT VIRUS-SCANNED (ALLOW_UNSCANNED_UPLOADS=true). Testing only: do not use with real customers.');
 
   // Background jobs (emergency dispatch, notifications). BullMQ needs its own Redis connections.
   queueConnection = createBullConnection();

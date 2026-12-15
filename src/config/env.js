@@ -119,6 +119,9 @@ const schema = z
     // Virus scanning of uploads. "clamav" talks to a clamd daemon over TCP (see docker-compose); an upload is
     // refused when the scanner finds a virus OR cannot be reached. Must be chosen explicitly in production.
     VIRUS_SCAN: z.enum(['off', 'clamav']).optional(),
+    // TESTING ONLY. Lets production run with VIRUS_SCAN=off (no scanner). Uploaded files are then NOT checked for
+    // viruses, so never use this for real customers. Must be the exact word "true".
+    ALLOW_UNSCANNED_UPLOADS: z.enum(['true', 'false']).default('false'),
     CLAMAV_HOST: z.string().min(1).default('127.0.0.1'),
     CLAMAV_PORT: z.coerce.number().int().min(1).max(65535).default(3310),
     CLAMAV_TIMEOUT_MS: z.coerce.number().int().min(1_000).max(120_000).default(20_000),
@@ -209,6 +212,13 @@ const schema = z
           });
       }
     }
+    if (cfg.ALLOW_UNSCANNED_UPLOADS === 'true' && cfg.VIRUS_SCAN !== 'off') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['ALLOW_UNSCANNED_UPLOADS'],
+        message: 'only makes sense together with VIRUS_SCAN=off',
+      });
+    }
     if (cfg.NODE_ENV === 'production' && !cfg.VIRUS_SCAN) {
       ctx.addIssue({
         code: 'custom',
@@ -216,7 +226,11 @@ const schema = z
         message: 'is required in production (clamav)',
       });
     }
-    if (cfg.NODE_ENV === 'production' && cfg.VIRUS_SCAN === 'off') {
+    if (
+      cfg.NODE_ENV === 'production' &&
+      cfg.VIRUS_SCAN === 'off' &&
+      cfg.ALLOW_UNSCANNED_UPLOADS !== 'true'
+    ) {
       ctx.addIssue({
         code: 'custom',
         path: ['VIRUS_SCAN'],
