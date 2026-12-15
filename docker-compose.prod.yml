@@ -1,0 +1,39 @@
+# Production-style example: API + Redis. MongoDB is NOT included: use MongoDB Atlas (set MONGODB_URI).
+# Secrets come from an env file that is NEVER committed:   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+services:
+  api:
+    build: .
+    env_file: .env.production
+    environment:
+      NODE_ENV: production
+      REDIS_URL: redis://redis:6379
+      VIRUS_SCAN: clamav
+      CLAMAV_HOST: clamav
+      RUN_WORKERS: 'true'
+    ports:
+      - '127.0.0.1:5000:5000' # put Nginx/Caddy with HTTPS in front; never expose this port publicly
+    depends_on:
+      - redis
+      - clamav
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+  redis:
+    image: redis:7
+    command: ['redis-server', '--maxmemory-policy', 'noeviction', '--appendonly', 'yes']
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    # no "ports": only the api container can reach Redis
+  clamav:
+    image: clamav/clamav:1.4
+    volumes:
+      - clamav_data:/var/lib/clamav
+    restart: unless-stopped
+    # no "ports": only the api container can reach it
+
+volumes:
+  redis_data:
+  clamav_data:

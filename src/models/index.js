@@ -1,0 +1,37 @@
+import mongoose from 'mongoose';
+
+export { User } from './User.js';
+export { WorkerProfile } from './WorkerProfile.js';
+export { WorkerDocument } from './WorkerDocument.js';
+export { WorkerVerification } from './WorkerVerification.js';
+export { Address } from './Address.js';
+export { Category } from './Category.js';
+export { Service } from './Service.js';
+export { Booking } from './Booking.js';
+export { Quote } from './Quote.js';
+export { EmergencyRequest } from './EmergencyRequest.js';
+export { Project } from './Project.js';
+export { ProjectTask } from './ProjectTask.js';
+export { ProjectMilestone } from './ProjectMilestone.js';
+export { ProjectFile } from './ProjectFile.js';
+export { PaymentOrder } from './PaymentOrder.js';
+export { PaymentTransaction } from './PaymentTransaction.js';
+export { Refund } from './Refund.js';
+export { Wallet } from './Wallet.js';
+export { WalletTransaction } from './WalletTransaction.js';
+export { CommissionRule } from './CommissionRule.js';
+export { Commission } from './Commission.js';
+export { Payout } from './Payout.js';
+export { AIDesign } from './AIDesign.js';
+export { AIDiagnosis } from './AIDiagnosis.js';
+export { AIConversation } from './AIConversation.js';
+export { AICallLog } from './AICallLog.js';
+export { Complaint } from './Complaint.js';
+export { Review } from './Review.js';
+export { Chat } from './Chat.js';
+export { ChatMessage } from './ChatMessage.js';
+export { Notification } from './Notification.js';
+export { AuditLog } from './AuditLog.js';
+export { RefreshToken } from './RefreshToken.js';
+
+export const getAllModels = () => Object.values(mongoose.models);

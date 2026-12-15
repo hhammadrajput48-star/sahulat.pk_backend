@@ -1,0 +1,62 @@
+{
+  "name": "home-services-server",
+  "version": "1.0.0",
+  "description": "Home Services Marketplace backend (Karachi)",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "node --watch-path=./src src/server.js",
+    "start": "node src/server.js",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "db:indexes": "node scripts/db-indexes.js",
+    "admin:create": "node scripts/create-admin.js",
+    "db:seed": "node scripts/seed-categories.js",
+    "storage:check": "node scripts/storage-check.js",
+    "docs:generate": "node scripts/generate-api-docs.js",
+    "check:imports": "node scripts/check-imports.js",
+    "email:test": "node scripts/email-test.js",
+    "audit:prod": "npm audit --omit=dev --audit-level=high"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "argon2": "^0.45.2",
+    "bullmq": "^6.7.8",
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "file-type": "^22.3.0",
+    "helmet": "^8.3.0",
+    "ioredis": "^6.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.12.3",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "rate-limit-redis": "^6.0.2",
+    "sanitize-html": "^2.18.2",
+    "sharp": "^0.35.5",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "eslint": "^10.15.0",
+    "mongodb-memory-server": "^11.4.0",
+    "pino-pretty": "^13.2.0",
+    "prettier": "^3.10.1",
+    "socket.io-client": "^4.8.4",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.1"
+  }
+}

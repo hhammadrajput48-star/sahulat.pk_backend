@@ -1,0 +1,24 @@
+# Local development Redis (BullMQ requires maxmemory-policy noeviction).
+# Start:  docker compose up -d redis
+services:
+  redis:
+    image: redis:7
+    command: ['redis-server', '--maxmemory-policy', 'noeviction', '--appendonly', 'yes']
+    ports:
+      - '127.0.0.1:6379:6379'
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  # Virus scanner for uploads (VIRUS_SCAN=clamav). The first start downloads signatures and takes a few minutes.
+  clamav:
+    image: clamav/clamav:1.4
+    ports:
+      - '127.0.0.1:3310:3310'
+    volumes:
+      - clamav_data:/var/lib/clamav
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  clamav_data:
